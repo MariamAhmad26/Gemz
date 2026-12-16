@@ -16,7 +16,7 @@ button:hover:not(:disabled){border-color:var(--acc)}button:focus-visible{outline
 button:disabled{cursor:default}button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--ok)}button.bad{border-color:var(--bad);box-shadow:inset 0 0 0 3px var(--bad)}
 .go,.sel{background:var(--acc);color:var(--on);border-color:#a87e00}.go small,.sel small{color:var(--on)}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center}
-.team{flex:1;min-width:0;text-align:center;padding:6px}.team b{display:block;font:700 26px "IBM Plex Mono",monospace}.team.now{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.team{flex:1 1 90px;min-width:0;text-align:center;padding:6px}.team b{display:block;font:700 26px "IBM Plex Mono",monospace}.team.now{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
 .code{font:700 clamp(36px,8vw,60px) "IBM Plex Mono",monospace;direction:ltr;letter-spacing:.08em}
 #time{font:700 34px "IBM Plex Mono",monospace;min-width:2ch;text-align:center}
 .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
@@ -2337,11 +2337,19 @@ q1('مضخة توقفت فجأة أثناء الإنتاج، والفني يصل
 q1('تغيير زيت الضاغط كل 2000 ساعة تشغيل، مهما كانت حالته','Change compressor oil every 2000 running hours, whatever its condition',2,'صيانة على فترات ثابتة','Done at fixed intervals'),
 q1('قياس الاهتزاز أظهر بداية تلف في رولمان المروحة، فحددنا موعدًا لتغييره','Vibration readings show early bearing damage, so we schedule a change',3,'القرار مبني على قياس حالة المعدة','The decision is based on measured condition'),
 q1('كاميرا حرارية رصدت سخونة غير طبيعية في موتور يعمل','A thermal camera spots abnormal heating on a running motor',3,'مراقبة الحالة تكشف العطل قبل حدوثه','Condition monitoring finds faults early'),
+q1('سير ناقل انقطع فجأة وأوقف الخط، فقام الفني بتغييره','A conveyor belt snapped and stopped the line, so the technician replaced it',0,'إصلاح بعد عطل مفاجئ','Repair after an unexpected fault'),
+q1('تغيير فلتر الهواء كل 3 شهور','Replace the air filter every 3 months',2,'فترة زمنية ثابتة','A fixed time interval'),
+q1('تحليل زيت صندوق التروس أظهر برادة معدنية، فخططنا للإصلاح','Gearbox oil analysis shows metal particles, so we plan a repair',3,'تحليل الزيت من أدوات مراقبة الحالة','Oil analysis is condition monitoring'),
+q1('فيوز رخيص وله احتياطي، قررنا مسبقًا تغييره فقط عند احتراقه','A cheap fuse with spares. We decided to change it only when it blows',1,'ترك مخطط للفشل','Failure is allowed by plan'),
 bear('الماكينة تحتاج هذا الرولمان. ما قطر الثقب الداخلي؟','The machine needs this bearing. What is the bore diameter?','6205',[['5 مم','5 mm'],['20 مم','20 mm'],['25 مم','25 mm'],['62 مم','62 mm']],2,'آخر رقمين 05 × 5 = 25 مم','Last two digits: 05 × 5 = 25 mm'),
 bear('ماذا يعني الرقم الأول 6؟','What does the first digit, 6, mean?','6304',[['قطر الثقب 6 مم','6 mm bore'],['رولمان كريات ذو مجرى عميق','Deep groove ball bearing'],['6 كريات','6 balls'],['عرض 6 مم','6 mm width']],1,'الرقم الأول يحدد النوع','The first digit gives the type'),
 bear('نفس قطر الثقب، أيهم يتحمل حملًا أكبر؟','Same bore. Which one carries the heaviest load?','6_05',[['6005','extra light'],['6205','light'],['6305','medium'],['كلهم متساوون','All equal']],2,'الرقم الثاني هو السلسلة: 0 ثم 2 ثم 3 أثقل','Second digit is the series: 0, then 2, then 3 is heavier'),
 bear('انتبه! ما قطر الثقب؟','Careful! What is the bore?','6203',[['15 مم','15 mm'],['3 مم','3 mm'],['12 مم','12 mm'],['17 مم','17 mm']],3,'استثناءات: 00=10، 01=12، 02=15، 03=17','Exceptions: 00=10, 01=12, 02=15, 03=17'),
-bear('عمود قطره 40 مم، ونريد سلسلة خفيفة. أي رولمان؟','40 mm shaft, light series. Which bearing?','',[['6204','bore 20'],['6308','medium'],['6208','light'],['6240','bore 200']],2,'40 ÷ 5 = 08، والسلسلة الخفيفة 2','40 ÷ 5 = 08, light series is 2'),
+bear('عمود قطره 40 مم، ونريد سلسلة خفيفة. أي رولمان؟','40 mm shaft, light series. Which bearing?','',[['6204','light'],['6308','medium'],['6208','light'],['6240','light']],2,'40 ÷ 5 = 08، والسلسلة الخفيفة 2','40 ÷ 5 = 08, light series is 2'),
+bear('ما قطر الثقب الداخلي لهذا الرولمان؟','What is the bore of this bearing?','6308',[['8 مم','8 mm'],['30 مم','30 mm'],['40 مم','40 mm'],['80 مم','80 mm']],2,'08 × 5 = 40 مم','08 × 5 = 40 mm'),
+bear('انتبه! ما قطر الثقب؟','Careful! What is the bore?','6001',[['12 مم','12 mm'],['1 مم','1 mm'],['5 مم','5 mm'],['10 مم','10 mm']],0,'الكود 01 = 12 مم','Code 01 = 12 mm'),
+bear('ماذا يعني الرقم الثاني 3؟','What does the second digit, 3, mean?','6306',[['3 صفوف كريات','3 rows of balls'],['سلسلة متوسطة','Medium series'],['قطر 3 مم','3 mm bore'],['3 أختام','3 seals']],1,'0 خفيفة جدًا، 2 خفيفة، 3 متوسطة، 4 ثقيلة','0 extra light, 2 light, 3 medium, 4 heavy'),
+bear('عمود قطره 50 مم. أي رولمان يركب عليه؟','50 mm shaft. Which bearing fits?','',[['6205','light'],['6250','light'],['6305','medium'],['6210','light']],3,'50 ÷ 5 = 10','50 ÷ 5 = 10'),
 {r:3,ar:'إنذار! حرارة واهتزاز رولمان الموتور يزيدان والماكينة ما زالت تعمل. خططنا لتغييره. ما نوع الصيانة؟',en:'Alarm! Motor bearing heat and vibration are rising while it still runs. We plan the change. Which type?',o:TYPES,c:3,xa:'اكتشفنا العطل من حالة المعدة قبل الفشل',xe:'Found from its condition, before failure',s:30},
 {r:3,ar:'الرولمان القديم 6306. ما قطر العمود الذي يركب عليه؟',en:'The old bearing is 6306. What shaft does it fit?',code:'6306',o:[['6 مم','6 mm'],['30 مم','30 mm'],['36 مم','36 mm'],['60 مم','60 mm']],c:1,xa:'06 × 5 = 30 مم',xe:'06 × 5 = 30 mm',s:30}];
 const ROUND={1:['الجولة 1: أنقذ الماكينات','Round 1: Fix the factory'],2:['الجولة 2: مخزن الرولمان','Round 2: Bearing store'],3:['التحدي الأخير: إنذار في المصنع','Final challenge: factory alarm']};
@@ -2391,7 +2399,7 @@ let n=3,cap=17,scores=[],joined=[],i=0,health=100,left=0,seen=0,open=false,busy=
 const turn=()=>i%n;
 function home(){app.innerHTML=`<div class="hz"></div><h1>إنقاذ المصنع<small>Factory Rescue</small></h1>
 <div class="card">${t('رابط قاعدة البيانات من Firebase','Your Firebase Realtime Database URL','div')}<input id="db" value="${DB.replace(/"/g,'')}" placeholder="https://xxxx.firebaseio.com"></div>
-<div class="row">${t('عدد الفرق','Teams')}${[2,3,4,5].map(k=>`<button class="${k===n?'sel':''}" onclick="keep();n=${k};home()">${k}</button>`).join('')}</div>
+<div class="row">${t('عدد الفرق','Teams')}${[2,3,4,5,6,7,8,9,10].map(k=>`<button class="${k===n?'sel':''}" onclick="keep();n=${k};home()">${k}</button>`).join('')}</div>
 <div class="row">${t('عدد اللاعبين في الفريق','Players per team')}<input id="cap" type="number" min="1" max="40" value="${cap}" style="width:110px"></div>
 <div id="err" class="row"></div>${btn('create()','أنشئ اللعبة','Create game')}<div class="hz"></div>`}
 function keep(){DB=document.getElementById('db').value.trim();cap=Math.max(1,Math.min(40,+document.getElementById('cap').value||17))}
@@ -2412,25 +2420,27 @@ function brief(){const d=[['نصلح بعد حدوث العطل لإعادة ا�
 app.innerHTML=`${t('دليل فريق الصيانة','Crew briefing','h2')}<div class="grid">${TYPES.map((x,k)=>`<div class="card"><h2>${x[0]}<small>${x[1]}</small></h2>${t(d[k][0],d[k][1],'div')}</div>`).join('')}</div>${btn('show()','هيا بنا',"Let's go")}`}
 function board(){return `<div class="row">${scores.map((s,k)=>`<div class="card team ${k===turn()&&i<total()?'now':''}">فريق ${k+1}<small>Team ${k+1}</small><b>${s}</b></div>`).join('')}</div><div>${t(`صحة المصنع ${health}%`,`Factory health ${health}%`,'div')}<div class="bar"><i style="width:${health}%"></i></div></div>`}
 const total=()=>Q.length-Q.length%n;
+/* spread the picked questions over all rounds */
+const at=j=>Math.floor(j*Q.length/total());
 function intro(r){seen=r;const bx=r===2?`<div class="card"><div class="row"><div class="code">6 · 2 · 05</div></div><div class="grid">${[['6 = النوع','Type: deep groove ball'],['2 = السلسلة (الحجم)','Series: 0 extra light, 2 light, 3 medium, 4 heavy'],['05 = كود الثقب × 5 = 25 مم','Bore code × 5 = 25 mm'],['00=10 · 01=12 · 02=15 · 03=17','Special bore codes, in mm']].map(x=>t(x[0],x[1],'div')).join('')}</div></div>`:'';
 app.innerHTML=`<div class="hz"></div>${t(ROUND[r][0],ROUND[r][1],'h2')}${bx}${board()}${btn('show()','التالي','Next')}<div class="hz"></div>`}
-function show(){if(i>=total())return end();const q=Q[i];if(q.r!==seen)return intro(q.r);
+function show(){if(i>=total())return end();const q=Q[at(i)];if(q.r!==seen)return intro(q.r);
  app.innerHTML=`<div id="board">${board()}</div><div class="row">${t(`دور الفريق ${turn()+1}`,`Team ${turn()+1}'s turn · ${i+1}/${total()}`)}<div id="time">${q.s}</div></div><div class="card">${t(q.ar,q.en,'h2')}${q.code?art(q.code):''}</div><div class="grid">${q.o.map((o,k)=>`<button id="o${k}" disabled>${t(o[0],o[1])}<span class="vote" id="v${k}"></span></button>`).join('')}</div><div id="fb">${t('الإجابات','Answers','div')}<div class="count" id="got">0 / ${joined[turn()]}</div>${btn('close_()','أغلق الإجابات','Close answers')}</div>`;
  ask(q);scrollTo(0,0)}
-async function ask(q){const qn=i;votes={};open=true;left=q.s;
+async function ask(q){const qn=at(i);votes={};open=true;left=q.s;
  try{await write('state',{phase:'ask',qn,team:turn()+1})}catch(e){}
  const end=Date.now()+q.s*1000;clearInterval(tm);busy=false;
  tm=setInterval(async()=>{if(!open)return;left=Math.max(0,Math.ceil((end-Date.now())/1000));document.getElementById('time').textContent=left;
   if(left<=0)return close_();if(busy)return;busy=true;await poll(qn);busy=false;
-  const c=Object.keys(votes).length;if(open&&qn===i&&joined[turn()]&&c>=joined[turn()])close_()},1000)}
-async function poll(qn){try{const a=await read(`ans/${qn}`);if(qn!==i)return;votes=a?Object.assign({},a):{};
+  const c=Object.keys(votes).length;if(open&&qn===at(i)&&joined[turn()]&&c>=joined[turn()])close_()},1000)}
+async function poll(qn){try{const a=await read(`ans/${qn}`);if(qn!==at(i))return;votes=a?Object.assign({},a):{};
   const el=document.getElementById('got');if(el)el.textContent=`${Object.values(votes).filter(Boolean).length} / ${joined[turn()]}`}catch(e){}}
 /* most votes wins; a tie goes to the choice that reached that number first */
 function majority(list){const g=[[],[],[],[]];list.filter(Boolean).forEach(v=>g[v.c]&&g[v.c].push(v.t));
  const m=Math.max(...g.map(x=>x.length));if(!m)return{k:-1,g};
  const k=g.map((x,k)=>[k,x.length===m?Math.max(...x):Infinity]).sort((a,b)=>a[1]-b[1])[0][0];return{k,g}}
-async function close_(){if(!open)return;open=false;clearInterval(tm);const q=Q[i];
- try{await write('state',{phase:'wait',qn:i})}catch(e){}await poll(i);
+async function close_(){if(!open)return;open=false;clearInterval(tm);const q=Q[at(i)];
+ try{await write('state',{phase:'wait',qn:at(i)})}catch(e){}await poll(at(i));
  const {k,g}=majority(Object.values(votes)),ok=k===q.c,pts=ok?100+left*2:0;
  scores[turn()]+=pts;if(!ok)health=Math.max(0,health-8);document.getElementById('board').innerHTML=board();
  q.o.forEach((_,j)=>{const b=document.getElementById('o'+j);if(j===q.c)b.className='ok';else if(j===k)b.className='bad';document.getElementById('v'+j).textContent=g[j].length});
